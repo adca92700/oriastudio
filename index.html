@@ -307,7 +307,7 @@ p { margin: 0; }
 
 
 /* 10. LE STUDIO */
-.team { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 80px); align-items: center; }
+.team { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 6vw, 80px); align-items: center; }
 .team-text h2 em { color: var(--tomate); }
 .team-text p:not(.eyebrow) { margin-top: 18px; color: var(--gris); font-size: 1.06rem; max-width: 46ch; }
 .members { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -709,16 +709,6 @@ p { margin: 0; }
           <h2>Une équipe à taille humaine, <em>toujours là pour vous.</em></h2>
           <p>On aime les commerces de quartier : les terrasses, les vitrines, les gens qui les font vivre. Notre travail, c'est que vos clients aient envie de venir avant même d'avoir poussé la porte.</p>
           <p>Vous avez un contact privilégié du premier appel jusqu'au suivi : on connaît votre commerce, et vous savez toujours à qui parler.</p>
-        </div>
-        <div class="members">
-          <figure class="member">
-            <div class="ph" data-label="votre photo"><img src="images/equipe-1.jpg" alt="" onerror="this.remove()"></div>
-            <figcaption><b>Prénom</b><span>Photo &amp; vidéo</span></figcaption>
-          </figure>
-          <figure class="member">
-            <div class="ph" data-label="votre photo"><img src="images/equipe-2.jpg" alt="" onerror="this.remove()"></div>
-            <figcaption><b>Prénom</b><span>Web &amp; design</span></figcaption>
-          </figure>
         </div>
       </div>
     </section>
