@@ -1,0 +1,937 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Oria Studio · Le studio créatif des commerces indépendants</title><meta name="description" content="Photo, vidéo, site internet et visibilité Google pour les restaurants, cafés et boutiques en Île-de-France. Audit gratuit sous 24 h."><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&display=swap">
+<style>
+/* Oria Studio : la version colorée et chaleureuse, en plus soignée.
+   Crème en fond, bordeaux pour le texte, couleurs vives (tomate, rose, vert, bleu) en touches.
+   Signatures : le store rayé, la pancarte « Ouvert », les étiquettes qui flottent, les boutons à ombre décalée. */
+:root {
+  --bordeaux: #4A0B14;
+  --rose: #FAD9E1;
+  --rose-vif: #F2A9BE;
+  --tomate: #E5482F;
+  --vert: #2F5D50;
+  --bleu: #8FA6E8;
+  --creme: #FBF6F0;
+  --blanc: #FFFDF9;
+  --encre: #2A1418;
+  --gris: #6F5B5F;
+  --ligne: #EADFD8;
+
+  --sans: "Jost", "Futura", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Playfair Display", Georgia, serif;
+
+  --max: 1160px;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; overflow-x: clip; }
+body {
+  margin: 0; background: var(--creme); color: var(--encre);
+  font-family: var(--sans); font-size: 17px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+
+.container {
+  max-width: var(--max); margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+h1, h2, h3 { font-weight: 500; line-height: 1.06; margin: 0; text-wrap: balance; letter-spacing: -0.02em; color: var(--bordeaux); }
+h1 { font-size: clamp(2.7rem, 6vw, 5rem); }
+h2 { font-size: clamp(2.1rem, 4.2vw, 3.3rem); }
+h2 em { color: var(--tomate); }
+h3 { font-size: 1.3rem; }
+p { margin: 0; }
+
+.eyebrow { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--tomate); margin-bottom: 16px; }
+
+/* Mot surligné */
+.hl {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  background: var(--rose-vif); padding: 0 .16em; border-radius: 10px;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+
+/* Boutons à ombre décalée */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 14px 28px; background: var(--tomate); color: #fff;
+  border: 2px solid var(--bordeaux); border-radius: 999px;
+  font: 500 1rem var(--sans); text-decoration: none; cursor: pointer;
+  box-shadow: 4px 4px 0 var(--bordeaux);
+  transition: transform .15s, box-shadow .15s, background .2s, color .2s;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--bordeaux); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--bordeaux); }
+.btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--tomate); outline-offset: 3px; }
+.btn-small { padding: 9px 20px; font-size: .92rem; box-shadow: 3px 3px 0 var(--bordeaux); }
+.btn-light { background: var(--rose); color: var(--bordeaux); }
+.section-dark .btn { border-color: var(--rose); box-shadow: 4px 4px 0 var(--tomate); }
+.section-dark .btn:hover { box-shadow: 6px 6px 0 var(--tomate); }
+.section-dark .btn-light { background: var(--rose); border-color: var(--rose); }
+.btn-ghost { background: transparent; color: var(--rose); }
+.section-dark .btn-ghost { border-color: rgba(250, 217, 225, .5); box-shadow: none; }
+.section-dark .btn-ghost:hover { background: var(--rose); color: var(--bordeaux); box-shadow: 4px 4px 0 var(--tomate); }
+.link-arrow { text-decoration: none; font-weight: 500; border-bottom: 2px solid var(--tomate); padding-bottom: 2px; }
+.link-arrow::after { content: " →"; transition: margin .2s; }
+.link-arrow:hover::after { margin-left: 4px; }
+
+/* Signature : le store rayé */
+.awning { position: relative; z-index: 31; height: 14px; background: repeating-linear-gradient(90deg, var(--bordeaux) 0 40px, var(--rose) 40px 80px); }
+.awning::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px;
+  background:
+    radial-gradient(circle at 20px 0, var(--bordeaux) 19.5px, transparent 20px) 0 0 / 80px 14px repeat-x,
+    radial-gradient(circle at 60px 0, var(--rose) 19.5px, transparent 20px) 0 0 / 80px 14px repeat-x;
+}
+
+/* En-tête */
+.site-header { position: sticky; top: 0; z-index: 30; background: rgba(251, 246, 240, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.site-header.scrolled { border-bottom-color: var(--ligne); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; padding-top: 8px; }
+.logo { font-size: 1.6rem; letter-spacing: -0.02em; text-decoration: none; color: var(--bordeaux); line-height: 1; }
+.logo em { margin-left: .16em; }
+.nav { display: flex; align-items: center; gap: 30px; }
+.nav a { text-decoration: none; font-size: .97rem; font-weight: 500; }
+.nav a:not(.btn):hover { color: var(--tomate); }
+.menu-toggle { display: none; background: var(--bordeaux); color: var(--rose); border: 0; border-radius: 999px; padding: 9px 18px; font: 500 .95rem var(--sans); cursor: pointer; }
+
+/* Emplacements photo */
+.ph { position: relative; margin: 0; overflow: hidden; background: var(--rose); color: var(--bordeaux); border-radius: var(--radius); }
+.ph::after { content: "votre photo : " attr(data-label); position: absolute; left: 16px; right: 16px; bottom: 14px; font-family: var(--serif); font-style: italic; font-size: .92rem; opacity: .7; }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+
+/* 1. ACCUEIL */
+.hero { padding-block: clamp(48px, 7vw, 96px) clamp(72px, 9vw, 120px); }
+.hero-inner { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 6vw, 80px); align-items: center; }
+.lead { font-size: 1.18rem; color: var(--gris); margin-top: 26px; max-width: 40ch; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
+.hero-proof { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .92rem; color: var(--gris); }
+.hero-proof li::before { content: "✓"; color: var(--tomate); font-weight: 600; margin-right: 7px; }
+
+.hero-visual { position: relative; padding-top: 30px; }
+.hero-photo { aspect-ratio: 4 / 5; border-radius: 999px 999px var(--radius) var(--radius); background: linear-gradient(170deg, var(--rose) 0%, var(--rose-vif) 100%); }
+
+.open-sign {
+  position: absolute; top: 0; right: -10px; z-index: 2;
+  display: grid; justify-items: center; padding: 12px 20px 10px;
+  background: var(--blanc); border: 2px solid var(--bordeaux); border-radius: 10px;
+  transform-origin: 50% -30px; animation: swing 3.4s ease-in-out infinite;
+  box-shadow: 0 10px 20px rgba(42, 20, 24, .12);
+}
+.open-sign::before, .open-sign::after { content: ""; position: absolute; top: -30px; width: 2px; height: 32px; background: var(--bordeaux); }
+.open-sign::before { left: 28%; transform: rotate(14deg); transform-origin: bottom; }
+.open-sign::after { right: 28%; transform: rotate(-14deg); transform-origin: bottom; }
+.sign-face { font-size: 1.2rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--tomate); }
+.sign-sub { font-family: var(--serif); font-style: italic; font-size: .85rem; color: var(--bordeaux); }
+@keyframes swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+.sticker {
+  position: absolute; z-index: 3; padding: 8px 18px; border-radius: 999px;
+  font-weight: 600; font-size: .95rem; white-space: nowrap; color: var(--bordeaux);
+  border: 2px solid var(--bordeaux); box-shadow: 3px 3px 0 var(--bordeaux);
+  animation: float 5s ease-in-out infinite;
+}
+.st1 { background: var(--blanc); left: -28px; top: 34%; rotate: -6deg; }
+.st2 { background: var(--bleu); right: -18px; top: 58%; rotate: 5deg; animation-delay: -1.7s; }
+.st3 { background: var(--rose-vif); left: 12%; bottom: -14px; rotate: -3deg; animation-delay: -3.2s; }
+@keyframes float { 50% { translate: 0 -8px; } }
+
+/* 2. POUR QUI */
+.for-who { background: var(--bordeaux); color: var(--rose); padding-block: 22px; }
+.for-who p { text-align: center; font-size: clamp(1rem, 1.9vw, 1.2rem); text-wrap: balance; }
+.for-who em { color: var(--rose-vif); margin-left: .3em; }
+
+/* SECTIONS */
+.section { padding-block: clamp(80px, 10vw, 120px); }
+.section-soft { background: var(--rose); }
+.section-dark { background: var(--bordeaux); color: var(--rose); }
+.section-dark h2, .section-dark h3 { color: var(--rose); }
+.section-dark h2 em { color: var(--rose-vif); }
+.section-dark .eyebrow { color: var(--rose-vif); }
+.section-head { max-width: 700px; margin-bottom: clamp(40px, 5vw, 56px); }
+.section-head p:not(.eyebrow) { margin-top: 16px; color: var(--gris); font-size: 1.08rem; }
+.section-dark .section-head p:not(.eyebrow) { color: rgba(250, 217, 225, .8); }
+
+/* 3. CE QUE ÇA CHANGE */
+.benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.benefit { background: var(--blanc); border: 1px solid var(--ligne); border-radius: var(--radius); padding: 28px 24px 30px; display: grid; gap: 10px; align-content: start; transition: transform .25s, box-shadow .25s; }
+.benefit:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(42, 20, 24, .08); }
+.benefit-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 1.35rem; margin-bottom: 6px; }
+.b1 .benefit-icon { background: var(--tomate); color: #fff; }
+.b2 .benefit-icon { background: var(--rose-vif); color: var(--bordeaux); }
+.b3 .benefit-icon { background: var(--bleu); color: var(--bordeaux); }
+.b4 .benefit-icon { background: var(--vert); color: var(--creme); }
+.benefit h3 { font-size: 1.2rem; }
+.benefit p { color: var(--gris); font-size: .96rem; }
+
+/* 4. SERVICES : grandes cartes colorées */
+.services { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+.service {
+  grid-column: span 2; position: relative; display: grid; gap: 12px; align-content: start;
+  border-radius: 22px; padding: 30px 28px 30px; border: 2px solid var(--bordeaux);
+  box-shadow: 6px 6px 0 var(--bordeaux); transition: transform .2s, box-shadow .2s;
+}
+.service:nth-child(4), .service:nth-child(5) { grid-column: span 3; }
+.service:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--bordeaux); }
+.service-n { font-family: var(--serif); font-style: italic; font-size: 1.4rem; opacity: .8; }
+.service h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); font-weight: 500; color: inherit; }
+.service p { font-size: .98rem; opacity: .92; }
+.tags { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { font-size: .84rem; font-weight: 500; padding: 5px 13px; border-radius: 999px; border: 1.5px solid currentColor; opacity: .9; }
+.s-tomate { background: var(--tomate); color: #fff; }
+.s-bordeaux { background: var(--bordeaux); color: var(--rose); }
+.s-vert { background: var(--vert); color: var(--creme); }
+.s-rose { background: var(--blanc); color: var(--bordeaux); }
+.s-bleu { background: var(--bleu); color: var(--bordeaux); }
+
+/* 5. TOUJOURS COMPRIS : cartes penchées */
+.promises-inner { display: grid; justify-items: center; gap: 44px; }
+.promise-title { text-align: center; }
+.promise-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.pcard { display: grid; gap: 4px; width: 210px; padding: 20px 20px 22px; border-radius: 14px; border: 2px solid var(--bordeaux); box-shadow: 4px 4px 0 var(--bordeaux); transition: transform .25s; }
+.pcard b { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.75rem; line-height: 1.1; }
+.pcard span { font-size: .93rem; line-height: 1.35; }
+.p1 { background: var(--bordeaux); color: var(--rose); transform: rotate(-4deg); }
+.p2 { background: var(--bleu); color: var(--bordeaux); transform: rotate(3deg) translateY(12px); }
+.p3 { background: var(--rose-vif); color: var(--bordeaux); transform: rotate(-2deg); }
+.p4 { background: var(--tomate); color: #fff; transform: rotate(4deg) translateY(10px); }
+.pcard:hover { transform: rotate(0) scale(1.05); }
+
+/* 6. AUDIT GRATUIT */
+.offer-block { padding-block: 0 clamp(80px, 10vw, 120px); }
+.offer {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 60px); align-items: center;
+  background: var(--tomate); color: #fff; border-radius: 28px; padding: clamp(32px, 5vw, 60px);
+  border: 2px solid var(--bordeaux); box-shadow: 8px 8px 0 var(--bordeaux);
+}
+.offer h2 { color: #fff; font-size: clamp(2rem, 3.8vw, 3rem); }
+.offer h2 em { color: var(--rose); }
+.offer-text > p:not(.offer-small) { margin: 16px 0 28px; font-size: 1.06rem; max-width: 46ch; opacity: .95; }
+.offer-tag { display: inline-block; margin-bottom: 16px; background: var(--rose); color: var(--bordeaux); font-weight: 600; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; rotate: -3deg; }
+.offer-small { margin-top: 16px; font-size: .9rem; opacity: .9; }
+.offer-steps { list-style: none; margin: 0; padding: 8px 26px; counter-reset: o; background: var(--blanc); color: var(--encre); border-radius: 20px; border: 2px solid var(--bordeaux); rotate: 1.5deg; }
+.offer-steps li { counter-increment: o; display: grid; grid-template-columns: 44px 1fr; gap: 2px 16px; padding: 20px 0; }
+.offer-steps li + li { border-top: 1px dashed var(--ligne); }
+.offer-steps li::before { content: counter(o); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-vif); color: var(--bordeaux); font-family: var(--serif); font-style: italic; font-size: 1.2rem; }
+.offer-steps b { color: var(--bordeaux); font-weight: 600; }
+.offer-steps span { color: var(--gris); font-size: .94rem; }
+
+/* 7. TARIFS */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+.plan { position: relative; display: flex; flex-direction: column; gap: 12px; border: 2px solid rgba(250, 217, 225, .3); border-radius: 22px; padding: 36px 28px 30px; transition: transform .25s, border-color .25s; }
+.plan:hover { transform: translateY(-5px); border-color: var(--rose); }
+.plan-for { font-size: .92rem; color: rgba(250, 217, 225, .75); }
+.plan h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 2.3rem; }
+.plan-price { font-size: 2.2rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; padding-bottom: 16px; border-bottom: 1px dashed rgba(250, 217, 225, .3); }
+.plan-price span { display: block; font-size: .82rem; font-weight: 400; letter-spacing: 0; opacity: .7; }
+.plan ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 9px; flex: 1; align-content: start; }
+.plan li { padding-left: 22px; position: relative; font-size: .97rem; }
+.plan li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--tomate); }
+.plan-delay { font-size: .9rem; font-family: var(--serif); font-style: italic; opacity: .85; }
+.plan .btn { align-self: flex-start; margin-top: 6px; }
+.plan-featured { background: var(--rose); color: var(--bordeaux); border-color: var(--rose); transform: rotate(-1deg); box-shadow: 8px 8px 0 var(--tomate); }
+.plan-featured:hover { transform: rotate(0) translateY(-5px); }
+.plan-featured h3 { color: var(--bordeaux); }
+.plan-featured .plan-for { color: var(--gris); }
+.plan-featured .plan-price { border-color: rgba(74, 11, 20, .2); }
+.plan-featured .btn { border-color: var(--bordeaux); box-shadow: 4px 4px 0 var(--bordeaux); }
+.plan-badge { position: absolute; top: -15px; right: 22px; rotate: 4deg; background: var(--tomate); color: #fff; border: 2px solid var(--bordeaux); font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 5px 13px; border-radius: 999px; }
+.plans-note { margin-top: 34px; text-align: center; color: rgba(250, 217, 225, .85); }
+.plans-note b { color: var(--rose); font-weight: 600; }
+
+/* 8. DÉROULÉ */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; gap: 8px; align-content: start; padding-top: 22px; border-top: 2px solid var(--bordeaux); }
+.steps li::before { content: counter(step); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-vif); color: var(--bordeaux); border: 2px solid var(--bordeaux); font-family: var(--serif); font-style: italic; font-size: 1.4rem; margin-bottom: 6px; }
+.steps li:nth-child(2)::before { background: var(--tomate); color: #fff; }
+.steps li:nth-child(3)::before { background: var(--bleu); }
+.steps li:nth-child(4)::before { background: var(--vert); color: var(--creme); }
+.step-when { font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--tomate); }
+.steps p { color: var(--gris); font-size: .97rem; }
+
+/* 9. RÉALISATIONS : polaroïds */
+.section-blue { background: var(--bleu); }
+.section-blue .eyebrow { color: var(--bordeaux); }
+.section-blue h2 em { color: var(--bordeaux); }
+.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+.polaroid { margin: 0; background: #fff; padding: 14px 14px 20px; border-radius: 6px; box-shadow: 0 14px 30px rgba(42, 20, 24, .18); transition: transform .3s; }
+.polaroid .ph { aspect-ratio: 4 / 5; border-radius: 3px; }
+.polaroid figcaption { display: grid; padding-top: 12px; }
+.polaroid figcaption b { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.35rem; color: var(--bordeaux); }
+.polaroid figcaption span { font-size: .92rem; color: var(--gris); }
+.polaroid .did { margin-top: 6px; font-size: .88rem; color: var(--tomate); font-weight: 500; }
+/* Carrousel de photos dans un polaroïd */
+.slider { position: relative; aspect-ratio: 4 / 5; border-radius: 3px; overflow: hidden; background: var(--rose); }
+.slides { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.slides::-webkit-scrollbar { display: none; }
+.slides:focus-visible { outline: 3px solid var(--tomate); outline-offset: -3px; }
+.slides img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+.sl-btn {
+  position: absolute; top: 50%; translate: 0 -50%; z-index: 2;
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--creme); color: var(--bordeaux); border: 2px solid var(--bordeaux);
+  font-size: 1.4rem; line-height: 1; cursor: pointer; box-shadow: 2px 2px 0 var(--bordeaux);
+  opacity: .92; transition: opacity .2s, background .2s;
+}
+.sl-btn:hover { background: var(--rose-vif); opacity: 1; }
+.sl-prev { left: 10px; }
+.sl-next { right: 10px; }
+.sl-btn[disabled] { opacity: 0; pointer-events: none; }
+.sl-count { position: absolute; right: 10px; bottom: 10px; z-index: 2; background: var(--creme); color: var(--bordeaux); font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 2px solid var(--bordeaux); }
+
+/* Photos jamais penchées ni zoomées : une image tournée est recalculée par le navigateur et perd en netteté */
+.r2 { margin-top: 24px; }
+.polaroid:hover { transform: translateY(-6px); }
+
+/* Mini site client dans un polaroïd */
+.site-mock { position: relative; display: grid; grid-template-rows: auto 1fr; aspect-ratio: 4 / 5; border-radius: 3px; overflow: hidden; text-decoration: none; background: var(--creme); border: 1px solid var(--ligne); }
+.sm-shots { position: relative; display: block; overflow: hidden; }
+.sm-shots img { position: absolute; left: 0; width: 100%; object-fit: cover; object-position: top left; }
+.sm-shots img:first-child { top: 0; height: 58%; }
+.sm-shots img:last-child { bottom: 0; height: 46%; left: 12%; width: 100%; border-top-left-radius: 8px; box-shadow: -6px -6px 18px rgba(42, 20, 24, .18); }
+.site-mock .sm-btn { position: absolute; right: 12px; bottom: 12px; z-index: 2; }
+.sm-bar { display: flex; align-items: center; gap: 5px; padding: 8px 10px; background: var(--blanc); border-bottom: 1px solid var(--ligne); font-size: .7rem; color: var(--gris); }
+.sm-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--rose-vif); }
+.sm-bar span { margin-left: 8px; }
+.sm-body { display: grid; align-content: center; justify-items: center; gap: 10px; padding: 20px; text-align: center; background: radial-gradient(circle at 50% 30%, var(--rose) 0%, var(--creme) 70%); }
+.sm-name { font-family: var(--serif); font-style: italic; font-size: 2rem; color: var(--bordeaux); line-height: 1.1; }
+.sm-sub { font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.sm-btn { margin-top: 8px; font-size: .88rem; font-weight: 600; color: #fff; background: var(--tomate); padding: 7px 16px; border-radius: 999px; border: 2px solid var(--bordeaux); box-shadow: 3px 3px 0 var(--bordeaux); }
+.site-mock:hover .sm-btn { background: var(--bordeaux); }
+
+
+/* 10. LE STUDIO */
+.team { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 80px); align-items: center; }
+.team-text h2 em { color: var(--tomate); }
+.team-text p:not(.eyebrow) { margin-top: 18px; color: var(--gris); font-size: 1.06rem; max-width: 46ch; }
+.members { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.member { margin: 0; display: grid; gap: 12px; }
+.member:nth-child(2) { margin-top: 48px; }
+.member .ph { aspect-ratio: 3 / 4; border-radius: 999px 999px var(--radius) var(--radius); border: 2px solid var(--bordeaux); }
+.member:nth-child(2) .ph { background: var(--rose-vif); }
+.member figcaption { display: grid; }
+.member figcaption b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.5rem; color: var(--bordeaux); }
+.member figcaption span { font-size: .93rem; color: var(--gris); }
+
+/* 11. QUESTIONS */
+.faq-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+.faq-wrap .section-head { margin-bottom: 0; }
+.faq { display: grid; gap: 12px; }
+.faq details { background: var(--blanc); border: 2px solid var(--bordeaux); border-radius: 16px; box-shadow: 4px 4px 0 var(--bordeaux); }
+.faq summary { list-style: none; cursor: pointer; padding: 20px 60px 20px 24px; position: relative; font-size: 1.05rem; font-weight: 500; color: var(--bordeaux); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--tomate); color: #fff; font-size: 1.3rem; line-height: 1; transition: transform .2s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { padding: 0 24px 22px; color: var(--gris); }
+
+/* 12. CONTACT */
+.contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(36px, 6vw, 90px); align-items: start; }
+.contact-text > p:not(.eyebrow) { margin-top: 16px; color: rgba(250, 217, 225, .82); }
+.btn-call { margin-top: 26px; }
+.contact-infos { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 12px; }
+.contact-infos li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; border-top: 1px solid rgba(250, 217, 225, .2); padding-top: 12px; }
+.contact-infos span { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; padding-top: 4px; }
+.contact-form { background: var(--blanc); color: var(--encre); border-radius: 22px; padding: clamp(26px, 4vw, 40px); display: grid; gap: 18px; border: 2px solid var(--rose); box-shadow: 8px 8px 0 var(--tomate); }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field label { font-size: .85rem; font-weight: 600; color: var(--bordeaux); }
+.field input, .field select, .field textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--encre); background: var(--creme); border: 1px solid var(--ligne); border-radius: 12px; padding: 12px 14px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--tomate); outline-offset: 0; border-color: transparent; }
+.field textarea { resize: vertical; }
+.contact-form .btn { justify-self: start; border-color: var(--bordeaux); box-shadow: 4px 4px 0 var(--bordeaux); }
+.form-status { font-size: .95rem; color: var(--bordeaux); min-height: 1.4em; }
+
+/* PIED DE PAGE */
+.site-footer { background: var(--rose); padding-block: 56px 32px; color: var(--bordeaux); }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px 48px; padding-bottom: 36px; border-bottom: 1px solid rgba(74, 11, 20, .15); }
+.footer-brand { display: grid; gap: 12px; align-content: start; }
+.footer-brand .logo { font-size: 1.9rem; }
+.footer-brand .logo em { color: var(--tomate); }
+.footer-brand p { max-width: 34ch; font-size: .95rem; color: var(--gris); }
+.footer-nav { display: grid; gap: 6px; align-content: start; }
+.footer-nav a { text-decoration: none; font-size: .95rem; font-weight: 500; }
+.footer-nav a:hover { color: var(--tomate); }
+.footer-contact { display: grid; gap: 6px; align-content: start; font-size: .95rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding-top: 22px; font-size: .88rem; color: var(--gris); }
+.footer-inner a { color: var(--gris); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Tablette */
+@media (max-width: 980px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .hero-visual { max-width: 420px; margin-left: 28px; }
+  .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service, .service:nth-child(4) { grid-column: span 1; }
+  .service:nth-child(5) { grid-column: span 2; }
+  .offer { grid-template-columns: minmax(0, 1fr); }
+  .offer-steps { rotate: 0deg; }
+  .plans { grid-template-columns: minmax(0, 1fr); max-width: 540px; gap: 30px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: span 2; }
+  .team, .faq-wrap, .contact { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Téléphone */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .menu-toggle { display: inline-block; }
+  .nav {
+    position: absolute; top: 76px; left: 0; right: 0; display: none;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--creme); border-bottom: 1px solid var(--ligne);
+    padding: 8px max(20px, env(safe-area-inset-left, 0px)) 22px;
+  }
+  .nav.open { display: flex; }
+  .nav a { padding: 14px 0; border-bottom: 1px solid var(--ligne); font-size: 1.08rem; }
+  .nav a.btn { margin-top: 16px; }
+  .hero-visual { margin-left: 20px; margin-right: 10px; }
+  .open-sign { right: 0; }
+  .st1 { left: -14px; }
+  .st2 { right: -8px; }
+  .benefits, .services, .steps { grid-template-columns: minmax(0, 1fr); }
+  .service, .service:nth-child(4), .service:nth-child(5) { grid-column: span 1; }
+  .works { grid-template-columns: minmax(0, 1fr); max-width: 340px; margin-inline: auto; }
+  .r2 { margin-top: 0; }
+  .pcard { width: calc(50% - 11px); }
+  .offer { box-shadow: 5px 5px 0 var(--bordeaux); }
+  .member:nth-child(2) { margin-top: 28px; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer-brand { grid-column: auto; }
+  .field-row { grid-template-columns: minmax(0, 1fr); }
+  .contact-infos li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+</style>
+
+
+  <div class="awning" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="Oria Studio, retour en haut">oria<em>studio</em></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav">
+        <a href="#services">Services</a>
+        <a href="#formules">Tarifs</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#equipe">Le studio</a>
+        <a href="#contact" class="btn btn-small">Audit gratuit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. Accueil -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Photo · Vidéo · Web · Île-de-France</p>
+          <h1>Le studio créatif des <span class="hl">commerces indépendants.</span></h1>
+          <p class="lead">Photos, vidéos, site internet et visibilité sur Google pour les restaurants, cafés et boutiques de quartier. On s'occupe de tout, vous vous occupez de vos clients.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn" data-formule="Audit gratuit">Demander mon audit gratuit</a>
+            <a href="#services" class="link-arrow">Nos services</a>
+          </div>
+          <ul class="hero-proof">
+            <li>Gratuit</li>
+            <li>Sans engagement</li>
+            <li>Réponse sous 24 h</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <figure class="ph hero-photo" data-label="votre plus belle photo client"><img src="images/accueil-1.jpg" alt="La salle rouge et ses suspensions chez Nonna Cardito" onerror="this.remove()"></figure>
+          <div class="open-sign" aria-hidden="true">
+            <span class="sign-face">Ouvert</span>
+            <span class="sign-sub">aux nouveaux projets</span>
+          </div>
+          <span class="sticker st1" aria-hidden="true">Photo</span>
+          <span class="sticker st2" aria-hidden="true">Vidéo</span>
+          <span class="sticker st3" aria-hidden="true">Site web</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Pour qui -->
+    <section class="for-who">
+      <div class="container">
+        <p>Restaurants · Cafés · Boutiques · Artisans · Salons · Créateurs… <em>Si vous accueillez des clients, on peut vous aider.</em></p>
+      </div>
+    </section>
+
+    <!-- 3. Ce que ça change -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Concrètement</p>
+          <h2>Ce que ça change <em>pour vous.</em></h2>
+          <p>Aujourd'hui, vos futurs clients vous découvrent en ligne avant de venir. On fait en sorte que cette première impression leur donne envie de passer la porte.</p>
+        </div>
+        <div class="benefits">
+          <article class="benefit b1">
+            <span class="benefit-icon" aria-hidden="true">1</span>
+            <h3>On vous trouve sur Google</h3>
+            <p>Une fiche soignée, de belles photos, les bonnes infos : on clique sur vous plutôt que sur le voisin.</p>
+          </article>
+          <article class="benefit b2">
+            <span class="benefit-icon" aria-hidden="true">2</span>
+            <h3>Des images pour toute l'année</h3>
+            <p>Des photos et vidéos professionnelles, prêtes pour Google, Instagram, votre site et vos menus.</p>
+          </article>
+          <article class="benefit b3">
+            <span class="benefit-icon" aria-hidden="true">3</span>
+            <h3>Un site qui travaille pour vous</h3>
+            <p>Beau et pensé pour le téléphone : vos horaires, votre carte, et l'envie de venir.</p>
+          </article>
+          <article class="benefit b4">
+            <span class="benefit-icon" aria-hidden="true">4</span>
+            <h3>Du temps pour votre métier</h3>
+            <p>Vous n'avez rien à gérer. On s'occupe de tout, vous validez, c'est en ligne.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Services -->
+    <section id="services" class="section section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Nos services</p>
+          <h2>Tout ce qu'il faut, <em>au même endroit.</em></h2>
+          <p>Un studio à taille humaine, cinq savoir-faire. Prenez ce dont vous avez besoin, ou laissez-nous tout gérer.</p>
+        </div>
+        <div class="services">
+          <article class="service s-tomate">
+            <span class="service-n">01</span>
+            <h3>Photo &amp; vidéo</h3>
+            <p>Vos plats, vos produits, votre lieu et votre équipe, photographiés et filmés sur place, à la bonne lumière.</p>
+            <ul class="tags"><li>Shooting sur place</li><li>Portraits</li><li>Reels &amp; TikTok</li></ul>
+          </article>
+          <article class="service s-bordeaux">
+            <span class="service-n">02</span>
+            <h3>Site internet</h3>
+            <p>Un site beau, rapide et pensé pour le téléphone, qui donne envie de venir et se met à jour facilement.</p>
+            <ul class="tags"><li>Site vitrine</li><li>Réservation</li><li>Boutique en ligne</li></ul>
+          </article>
+          <article class="service s-vert">
+            <span class="service-n">03</span>
+            <h3>Visibilité sur Google</h3>
+            <p>Votre fiche Google et votre site optimisés pour apparaître quand on cherche un commerce comme le vôtre.</p>
+            <ul class="tags"><li>Fiche Google</li><li>Référencement local</li><li>Avis clients</li></ul>
+          </article>
+          <article class="service s-rose">
+            <span class="service-n">04</span>
+            <h3>Identité visuelle</h3>
+            <p>Un logo, des couleurs et des typographies qui vous ressemblent, de l'enseigne jusqu'aux réseaux.</p>
+            <ul class="tags"><li>Logo</li><li>Charte graphique</li><li>Menus &amp; cartes</li></ul>
+          </article>
+          <article class="service s-bleu">
+            <span class="service-n">05</span>
+            <h3>Hébergement &amp; suivi</h3>
+            <p>On garde votre site en ligne et à jour. Un changement d'horaires ou de carte ? Un message suffit.</p>
+            <ul class="tags"><li>Hébergement</li><li>Mises à jour</li><li>Petites modifications</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Toujours compris -->
+    <section class="section promises">
+      <div class="container promises-inner">
+        <h2 class="promise-title">Ce qui est <em>toujours compris.</em></h2>
+        <div class="promise-cards">
+          <div class="pcard p1"><b>Île-de-France</b><span>on se déplace dans votre commerce</span></div>
+          <div class="pcard p2"><b>Taille humaine</b><span>un contact privilégié, du premier appel au suivi</span></div>
+          <div class="pcard p3"><b>24 h</b><span>pour recevoir une réponse</span></div>
+          <div class="pcard p4"><b>100 %</b><span>vos photos et votre site vous appartiennent</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Audit gratuit -->
+    <section class="offer-block">
+      <div class="container">
+        <div class="offer">
+          <div class="offer-text">
+            <span class="offer-tag">Offert</span>
+            <h2>Commencez par <em>un audit gratuit.</em></h2>
+            <p>Avant de parler budget, on regarde où vous en êtes. Vous repartez avec des conseils concrets, que vous travailliez avec nous ou non.</p>
+            <a href="#contact" class="btn btn-light" data-formule="Audit gratuit">Je demande mon audit</a>
+            <p class="offer-small">Gratuit · Sans engagement · Réponse sous 24 h</p>
+          </div>
+          <ol class="offer-steps">
+            <li><b>Vous nous écrivez</b><span>Le nom de votre commerce et votre Instagram, c'est tout.</span></li>
+            <li><b>On analyse</b><span>Votre fiche Google, vos réseaux et votre site, avec l'œil d'un client.</span></li>
+            <li><b>Vous recevez nos conseils</b><span>Trois pistes concrètes pour attirer plus de clients, sous 24 h.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Tarifs -->
+    <section id="formules" class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Tarifs</p>
+          <h2>Trois formules, <em>des prix clairs.</em></h2>
+          <p>Prix de départ indicatifs. Votre devis précis est gratuit et vous l'avez sous 24 h.</p>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <p class="plan-for">Pour être beau sur Google et Instagram</p>
+            <h3>Essentiel</h3>
+            <p class="plan-price"><span>à partir de</span> 390 €</p>
+            <ul>
+              <li>Séance photo sur place</li>
+              <li>3 vidéos courtes pour les réseaux</li>
+              <li>Fiche Google optimisée</li>
+            </ul>
+            <p class="plan-delay">⏱ Prêt en 2 semaines environ</p>
+            <a href="#contact" class="btn btn-ghost" data-formule="Essentiel">Choisir l'Essentiel</a>
+          </article>
+          <article class="plan plan-featured">
+            <span class="plan-badge">Le plus demandé</span>
+            <p class="plan-for">Pour avoir un vrai site qui vous ressemble</p>
+            <h3>Vitrine</h3>
+            <p class="plan-price"><span>à partir de</span> 1 290 €</p>
+            <ul>
+              <li>Tout ce qui est dans l'Essentiel</li>
+              <li>Site internet sur mesure</li>
+              <li>Visibilité sur Google</li>
+              <li>Hébergement offert la 1<sup>re</sup> année</li>
+            </ul>
+            <p class="plan-delay">⏱ Prêt en 3 à 4 semaines</p>
+            <a href="#contact" class="btn" data-formule="Vitrine">Choisir la Vitrine</a>
+          </article>
+          <article class="plan">
+            <p class="plan-for">Pour une image complète et cohérente</p>
+            <h3>Signature</h3>
+            <p class="plan-price"><span>à partir de</span> 2 490 €</p>
+            <ul>
+              <li>Tout ce qui est dans la Vitrine</li>
+              <li>Logo et identité visuelle</li>
+              <li>Menus, cartes et réseaux</li>
+              <li>Photos de saison</li>
+            </ul>
+            <p class="plan-delay">⏱ Prêt en 5 à 6 semaines</p>
+            <a href="#contact" class="btn btn-ghost" data-formule="Signature">Choisir la Signature</a>
+          </article>
+        </div>
+        <p class="plans-note">Après la 1<sup>re</sup> année, hébergement et petites modifications : <b>29 € par mois</b>, sans engagement.</p>
+      </div>
+    </section>
+
+    <!-- 8. Déroulé -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Comment ça se passe</p>
+          <h2>Simple, du premier appel <em>à la mise en ligne.</em></h2>
+        </div>
+        <ol class="steps">
+          <li><span class="step-when">Jour 1</span><h3>On s'appelle</h3><p>15 minutes pour comprendre votre commerce et vos envies.</p></li>
+          <li><span class="step-when">Semaine 1</span><h3>On vient chez vous</h3><p>Shooting photo et vidéo sur place, au bon moment.</p></li>
+          <li><span class="step-when">Semaines 2 à 3</span><h3>On crée</h3><p>Retouches, montage, site, fiche Google. Vous validez tout.</p></li>
+          <li><span class="step-when">Semaine 4</span><h3>C'est en ligne</h3><p>Vous recevez tous vos fichiers, et on reste là pour la suite.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 9. Réalisations -->
+    <section id="realisations" class="section section-blue">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Réalisations</p>
+          <h2>Ils nous ont fait <em>confiance.</em></h2>
+        </div>
+        <div class="works">
+          <figure class="polaroid r1">
+            <div class="slider" aria-roledescription="carrousel" aria-label="Photos Sushi Club">
+              <div class="slides" tabindex="0">
+                <img src="images/sushi-1.jpg" alt="Sushi flambé au chalumeau chez Sushi Club" loading="lazy">
+                <img src="images/sushi-2.jpg" alt="Un serveur de Sushi Club présente un plateau de sushis" loading="lazy">
+                <img src="images/sushi-3.jpg" alt="Sushi à la fraise dégusté aux baguettes" loading="lazy">
+                <img src="images/sushi-4.jpg" alt="Dressage d'un sushi à la fraise en cuisine" loading="lazy">
+              </div>
+              <button class="sl-btn sl-prev" type="button" aria-label="Photo précédente">‹</button>
+              <button class="sl-btn sl-next" type="button" aria-label="Photo suivante">›</button>
+              <span class="sl-count" aria-live="polite">1 / 4</span>
+            </div>
+            <figcaption><b>Sushi Club</b><span>Restaurant japonais · Île-de-France</span><span class="did">Shooting photo : plats, gestes en cuisine, équipe</span></figcaption>
+          </figure>
+          <figure class="polaroid r2">
+            <div class="slider" aria-roledescription="carrousel" aria-label="Photos Nonna Cardito">
+              <div class="slides" tabindex="0">
+                <img src="images/nonna-1.jpg" alt="Le four à pizza rouge de Nonna Cardito" loading="lazy">
+                <img src="images/nonna-2.jpg" alt="La salle de Nonna Cardito et son enseigne lumineuse" loading="lazy">
+                <img src="images/accueil-1.jpg" alt="La salle rouge et ses suspensions chez Nonna Cardito" loading="lazy">
+              </div>
+              <button class="sl-btn sl-prev" type="button" aria-label="Photo précédente">‹</button>
+              <button class="sl-btn sl-next" type="button" aria-label="Photo suivante">›</button>
+              <span class="sl-count" aria-live="polite">1 / 3</span>
+            </div>
+            <figcaption><b>Nonna Cardito</b><span>Restaurant italien · Rosny-sous-Bois</span><span class="did">Shooting photo : salle, ambiance, four à pizza</span></figcaption>
+          </figure>
+          <figure class="polaroid r3">
+            <a class="site-mock" href="https://feedeleffet-deco.com/" target="_blank" rel="noopener">
+              <span class="sm-bar" aria-hidden="true"><i></i><i></i><i></i><span>feedeleffet-deco.com</span></span>
+              <span class="sm-shots">
+                <img src="images/fee-1.jpg" alt="Page d'accueil du site Fée de l'effet" loading="lazy">
+                <img src="images/fee-2.jpg" alt="Page produit du site Fée de l'effet" loading="lazy">
+              </span>
+              <span class="sm-btn">Voir le site →</span>
+            </a>
+            <figcaption><b>Fée de l'effet</b><span>Décoratrice florale · Île-de-France</span><span class="did">Création du site internet</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Le studio -->
+    <section id="equipe" class="section">
+      <div class="container team">
+        <div class="team-text">
+          <p class="eyebrow">Le studio</p>
+          <h2>Une équipe à taille humaine, <em>toujours là pour vous.</em></h2>
+          <p>On aime les commerces de quartier : les terrasses, les vitrines, les gens qui les font vivre. Notre travail, c'est que vos clients aient envie de venir avant même d'avoir poussé la porte.</p>
+          <p>Vous avez un contact privilégié du premier appel jusqu'au suivi : on connaît votre commerce, et vous savez toujours à qui parler.</p>
+        </div>
+        <div class="members">
+          <figure class="member">
+            <div class="ph" data-label="votre photo"><img src="images/equipe-1.jpg" alt="" onerror="this.remove()"></div>
+            <figcaption><b>Prénom</b><span>Photo &amp; vidéo</span></figcaption>
+          </figure>
+          <figure class="member">
+            <div class="ph" data-label="votre photo"><img src="images/equipe-2.jpg" alt="" onerror="this.remove()"></div>
+            <figcaption><b>Prénom</b><span>Web &amp; design</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Questions -->
+    <section class="section section-soft">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <p class="eyebrow">Questions</p>
+          <h2>Les questions <em>fréquentes.</em></h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Que contient l'audit gratuit ?</summary>
+            <p>On regarde votre fiche Google, vos réseaux et votre site, puis on vous envoie trois conseils concrets pour attirer plus de clients, sous 24 h. C'est gratuit et vous ne vous engagez à rien.</p>
+          </details>
+          <details>
+            <summary>Pourquoi des prix « à partir de » ?</summary>
+            <p>Un petit café et un grand restaurant n'ont pas les mêmes besoins. Les prix affichés sont des prix de départ ; votre devis précis est gratuit.</p>
+          </details>
+          <details>
+            <summary>Combien de temps faut-il ?</summary>
+            <p>De deux semaines pour l'Essentiel à cinq ou six semaines pour la Signature, selon vos retours.</p>
+          </details>
+          <details>
+            <summary>Où intervenez-vous ?</summary>
+            <p>À Paris et en Île-de-France pour les shootings. Le site, Google et l'identité visuelle peuvent se faire à distance.</p>
+          </details>
+          <details>
+            <summary>Est-ce que le site et les photos m'appartiennent ?</summary>
+            <p>Oui. Votre site, vos photos et vos vidéos sont à vous.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Contact -->
+    <section id="contact" class="section section-dark">
+      <div class="container contact">
+        <div class="contact-text">
+          <p class="eyebrow">Contact</p>
+          <h2>Parlons de <em>votre commerce.</em></h2>
+          <p>Audit gratuit ou devis : quelques lignes suffisent. On vous répond sous 24 heures.</p>
+          <a href="tel:+33600000000" class="btn btn-light btn-call">Nous appeler</a>
+          <ul class="contact-infos">
+            <li><span>E-mail</span> contact@oriastudio.fr</li>
+            <li><span>Téléphone</span> 06 00 00 00 00</li>
+            <li><span>Instagram</span> @oriastudio</li>
+          </ul>
+        </div>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="nom">Nom</label>
+              <input id="nom" name="nom" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="commerce">Commerce</label>
+              <input id="commerce" name="commerce" type="text" placeholder="Ex. : Le Petit Comptoir" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="formule">Je souhaite</label>
+              <select id="formule" name="formule">
+                <option>Audit gratuit</option>
+                <option>Essentiel</option>
+                <option>Vitrine</option>
+                <option>Signature</option>
+                <option>Je ne sais pas encore</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Votre message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Votre Instagram, votre fiche Google, ce dont vous avez besoin…" required></textarea>
+          </div>
+          <button type="submit" class="btn">Envoyer</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="logo">oria<em>studio</em></a>
+          <p>Le studio créatif des commerces indépendants, à Paris et en Île-de-France.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Plan du site">
+          <a href="#services">Services</a>
+          <a href="#formules">Tarifs</a>
+          <a href="#realisations">Réalisations</a>
+          <a href="#equipe">Le studio</a>
+          <a href="#contact">Audit gratuit</a>
+        </nav>
+        <div class="footer-contact">
+          <p>contact@oriastudio.fr</p>
+          <p>06 00 00 00 00</p>
+          <p>@oriastudio</p>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <p>© <span id="year">2026</span> Oria Studio</p>
+        <p><a href="#">Mentions légales</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+// Oria Studio : menu mobile, en-tête, formulaire de contact.
+
+// Adresse qui reçoit les demandes (à remplacer par la vraie)
+var CONTACT_EMAIL = "contact@oriastudio.fr";
+
+(function () {
+  // Année du pied de page
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Menu mobile
+  var toggle = document.querySelector(".menu-toggle");
+  var nav = document.getElementById("nav");
+  if (toggle && nav) {
+    var setOpen = function (open) {
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Fermer" : "Menu";
+    };
+    toggle.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+  }
+
+  // Bordure de l'en-tête après défilement
+  var header = document.querySelector(".site-header");
+  var onScroll = function () { if (header) header.classList.toggle("scrolled", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Carrousels de photos des réalisations
+  document.querySelectorAll(".slider").forEach(function (slider) {
+    var track = slider.querySelector(".slides");
+    var prev = slider.querySelector(".sl-prev");
+    var next = slider.querySelector(".sl-next");
+    var count = slider.querySelector(".sl-count");
+    var total = track.children.length;
+    var current = function () { return Math.round(track.scrollLeft / track.clientWidth); };
+    var update = function () {
+      var i = current();
+      if (count) count.textContent = (i + 1) + " / " + total;
+      if (prev) prev.disabled = i <= 0;
+      if (next) next.disabled = i >= total - 1;
+    };
+    var go = function (i) { track.scrollTo({ left: i * track.clientWidth }); };
+    if (prev) prev.addEventListener("click", function () { go(current() - 1); });
+    if (next) next.addEventListener("click", function () { go(current() + 1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); }
+    });
+    var t;
+    track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+    update();
+  });
+
+  // Les boutons « Choisir » pré-remplissent la formule
+  var select = document.getElementById("formule");
+  document.querySelectorAll("[data-formule]").forEach(function (btn) {
+    btn.addEventListener("click", function () { if (select) select.value = btn.getAttribute("data-formule"); });
+  });
+
+  // Formulaire : ouvre la messagerie avec la demande pré-remplie
+  var form = document.getElementById("contact-form");
+  var status = document.getElementById("form-status");
+  if (form) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var data = new FormData(form);
+      var nom = (data.get("nom") || "").toString().trim();
+      var commerce = (data.get("commerce") || "").toString().trim();
+      var email = (data.get("email") || "").toString().trim();
+      var message = (data.get("message") || "").toString().trim();
+
+      if (!nom || !commerce || !email || !message) {
+        status.textContent = "Merci de remplir votre nom, votre commerce, votre e-mail et votre projet.";
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = "Cette adresse e-mail ne semble pas valide. Vérifiez-la et réessayez.";
+        return;
+      }
+
+      var body = [
+        "Nom : " + nom,
+        "Commerce : " + commerce,
+        "E-mail : " + email,
+        "Formule : " + (data.get("formule") || ""),
+        "",
+        message
+      ].join("\n");
+      var subject = "Demande de devis · " + commerce;
+      window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      status.textContent = "Votre messagerie s'ouvre avec la demande prête à envoyer. Si rien ne s'ouvre, écrivez-nous à " + CONTACT_EMAIL + ".";
+    });
+  }
+})();
+
+</script>
+
+</body></html>
