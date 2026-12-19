@@ -333,7 +333,7 @@ p { margin: 0; }
 /* 12. CONTACT */
 .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(36px, 6vw, 90px); align-items: start; }
 .contact-text > p:not(.eyebrow) { margin-top: 16px; color: rgba(250, 217, 225, .82); }
-.btn-call { margin-top: 26px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 14px 16px; margin-top: 26px; }
 .contact-infos { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 12px; }
 .contact-infos li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; border-top: 1px solid rgba(250, 217, 225, .2); padding-top: 12px; }
 .contact-infos span { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; padding-top: 4px; }
@@ -643,7 +643,7 @@ p { margin: 0; }
           <h2>Simple, du premier appel <em>à la mise en ligne.</em></h2>
         </div>
         <ol class="steps">
-          <li><span class="step-when">Jour 1</span><h3>On s'appelle</h3><p>15 minutes pour comprendre votre commerce et vos envies.</p></li>
+          <li><span class="step-when">Jour 1</span><h3>On s'appelle</h3><p>15 minutes pour comprendre votre commerce et vos envies. <a href="https://calendly.com/contact-oria-studio/30min" target="_blank" rel="noopener" class="link-arrow">Réserver un créneau</a></p></li>
           <li><span class="step-when">Semaine 1</span><h3>On vient chez vous</h3><p>Shooting photo et vidéo sur place, au bon moment.</p></li>
           <li><span class="step-when">Semaines 2 à 3</span><h3>On crée</h3><p>Retouches, montage, site, fiche Google. Vous validez tout.</p></li>
           <li><span class="step-when">Semaine 4</span><h3>C'est en ligne</h3><p>Vous recevez tous vos fichiers, et on reste là pour la suite.</p></li>
@@ -751,8 +751,11 @@ p { margin: 0; }
         <div class="contact-text">
           <p class="eyebrow">Contact</p>
           <h2>Parlons de <em>votre commerce.</em></h2>
-          <p>Audit gratuit ou devis : quelques lignes suffisent. On vous répond sous 24 heures.</p>
-          <a href="tel:+33644081746" class="btn btn-light btn-call">Nous appeler</a>
+          <p>Réservez un rendez-vous en ligne, ou écrivez-nous quelques lignes : on vous répond sous 24 heures.</p>
+          <div class="contact-actions">
+            <a href="https://calendly.com/contact-oria-studio/30min" class="btn btn-light" target="_blank" rel="noopener">Prendre rendez-vous</a>
+            <a href="tel:+33644081746" class="btn btn-ghost">Nous appeler</a>
+          </div>
           <ul class="contact-infos">
             <li><span>E-mail</span> contact@oria-studio.fr</li>
             <li><span>Téléphone</span> 06 44 08 17 46</li>
