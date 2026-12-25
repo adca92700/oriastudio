@@ -346,6 +346,9 @@ p { margin: 0; }
 .field textarea { resize: vertical; }
 .contact-form .btn { justify-self: start; border-color: var(--bordeaux); box-shadow: 4px 4px 0 var(--bordeaux); }
 .form-status { font-size: .95rem; color: var(--bordeaux); min-height: 1.4em; }
+.form-status a { text-decoration: underline; }
+.contact-form .btn:disabled { opacity: .6; cursor: wait; }
+.field-trap { position: absolute; left: -9999px; }
 
 /* PIED DE PAGE */
 .site-footer { background: var(--rose); padding-block: 56px 32px; color: var(--bordeaux); }
@@ -794,6 +797,10 @@ p { margin: 0; }
             <label for="message">Votre message</label>
             <textarea id="message" name="message" rows="4" placeholder="Votre Instagram, votre fiche Google, ce dont vous avez besoin…" required></textarea>
           </div>
+          <div class="field-trap" aria-hidden="true">
+            <label for="ne_pas_remplir">Ne pas remplir</label>
+            <input id="ne_pas_remplir" name="ne_pas_remplir" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <button type="submit" class="btn">Envoyer</button>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
@@ -832,7 +839,7 @@ p { margin: 0; }
   <script>
 // Oria Studio : menu mobile, en-tête, formulaire de contact.
 
-// Adresse qui reçoit les demandes (à remplacer par la vraie)
+// Adresse proposée si l'envoi échoue. Celle qui reçoit les demandes est dans contact.php.
 var CONTACT_EMAIL = "contact@oria-studio.fr";
 
 (function () {
@@ -891,7 +898,7 @@ var CONTACT_EMAIL = "contact@oria-studio.fr";
     btn.addEventListener("click", function () { if (select) select.value = btn.getAttribute("data-formule"); });
   });
 
-  // Formulaire : ouvre la messagerie avec la demande pré-remplie
+  // Formulaire : envoie la demande à contact.php, sans quitter la page
   var form = document.getElementById("contact-form");
   var status = document.getElementById("form-status");
   if (form) {
@@ -921,8 +928,28 @@ var CONTACT_EMAIL = "contact@oria-studio.fr";
         message
       ].join("\n");
       var subject = "Demande de devis · " + commerce;
-      window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      status.textContent = "Votre messagerie s'ouvre avec la demande prête à envoyer. Si rien ne s'ouvre, écrivez-nous à " + CONTACT_EMAIL + ".";
+      var mailto = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+      var button = form.querySelector("button[type=submit]");
+      button.disabled = true;
+      status.textContent = "Envoi en cours…";
+
+      fetch("contact.php", { method: "POST", body: data })
+        .then(function (res) { return res.json(); })
+        .then(function (res) {
+          if (!res.ok) throw new Error("Envoi refusé");
+          form.reset();
+          status.textContent = "Merci, votre demande est bien partie ! On vous répond sous 24 heures.";
+        })
+        .catch(function () {
+          // Le texte saisi reste dans le formulaire, et un lien permet de l'envoyer par e-mail
+          var link = document.createElement("a");
+          link.href = mailto;
+          link.textContent = "Envoyez-la par e-mail";
+          status.textContent = "Votre demande n'est pas partie. ";
+          status.append(link, " ou écrivez-nous à " + CONTACT_EMAIL + ".");
+        })
+        .then(function () { button.disabled = false; });
     });
   }
 })();
