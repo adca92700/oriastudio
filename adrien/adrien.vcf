@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;Adrien;;;
+FN:Adrien
+ORG:Oria Studio
+TEL;TYPE=CELL,VOICE:+33644081746
+EMAIL;TYPE=INTERNET,WORK:contact@oria-studio.fr
+URL:https://oria-studio.fr
+END:VCARD

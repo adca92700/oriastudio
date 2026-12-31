@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Adrien · Oria Studio</title>
+<meta name="description" content="La carte de visite d'Adrien, Oria Studio : photo, vidéo et site internet pour les commerces indépendants.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4A0B14">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital@1&display=swap">
+<style>
+/* Carte de visite d'Adrien. Mêmes couleurs et signatures que le site : store rayé, étiquettes, bouton à ombre décalée. */
+:root {
+  --bordeaux: #4A0B14; --rose: #FAD9E1; --rose-vif: #F2A9BE; --tomate: #E5482F; --tomate-fonce: #D63C24;
+  --vert: #2F5D50; --bleu: #8FA6E8; --creme: #FBF6F0; --blanc: #FFFDF9; --encre: #2A1418; --gris: #6F5B5F; --ligne: #EADFD8;
+  --bande: 39px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--creme); color: var(--encre); font: 17px/1.3 "Jost", "Futura", "Avenir Next", Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.store { height: calc(20px + env(safe-area-inset-top, 0px)); background: repeating-linear-gradient(90deg, var(--bordeaux) 0 var(--bande), var(--rose-vif) var(--bande) calc(2 * var(--bande))); }
+.store::after {
+  content: ""; display: block; height: 20px; position: relative; top: calc(20px + env(safe-area-inset-top, 0px));
+  background:
+    radial-gradient(circle at 19.5px 0, var(--bordeaux) 19px, transparent 19.5px) 0 0 / 78px 20px repeat-x,
+    radial-gradient(circle at 58.5px 0, var(--rose-vif) 19px, transparent 19.5px) 0 0 / 78px 20px repeat-x;
+}
+main { max-width: 420px; margin: 0 auto; padding: 34px 24px calc(28px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+.logo { display: inline-block; font-size: 25px; line-height: 1; letter-spacing: -.02em; color: var(--bordeaux); text-decoration: none; }
+.logo em { font-family: "Playfair Display", Georgia, serif; font-weight: 400; margin-left: .16em; }
+.visuel { position: relative; width: 200px; margin: 22px auto 0; }
+.visuel img { display: block; width: 200px; height: 240px; object-fit: cover; border-radius: 999px 999px 18px 18px; background: var(--rose-vif); }
+.etiquette { position: absolute; padding: 3px 13px; border: 2px solid var(--bordeaux); border-radius: 99px; box-shadow: 3px 3px 0 var(--bordeaux); font-size: 15px; font-weight: 600; white-space: nowrap; color: var(--bordeaux); }
+.e1 { left: -46px; top: 88px; rotate: -6deg; background: var(--blanc); }
+.e2 { right: -44px; top: 124px; rotate: 5deg; background: var(--bleu); }
+.e3 { left: 14px; bottom: -12px; rotate: -3deg; background: var(--rose-vif); }
+h1 { margin: 32px 0 0; font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.02em; color: var(--bordeaux); }
+.accroche { margin: 10px auto 0; max-width: 30ch; color: var(--gris); text-wrap: balance; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; margin: 22px 0 24px; background: var(--tomate-fonce); color: #fff; border: 2px solid var(--bordeaux); border-radius: 999px; box-shadow: 4px 4px 0 var(--bordeaux); font-size: 18px; font-weight: 500; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--bordeaux); }
+a:focus-visible { outline: 3px solid var(--tomate); outline-offset: 3px; }
+ul { list-style: none; margin: 0; padding: 0; text-align: left; }
+li { border-top: 1px solid var(--ligne); }
+li a { display: flex; align-items: center; gap: 14px; min-height: 60px; color: inherit; text-decoration: none; }
+li small { display: block; font-size: 15px; color: var(--gris); }
+.rond { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--bordeaux); }
+svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="store" aria-hidden="true"></div>
+<main>
+  <a class="logo" href="/" aria-label="Oria Studio, voir le site">oria<em>studio</em></a>
+  <div class="visuel">
+    <img src="/adrien/photo.jpg" width="200" height="240" alt="Une salle de restaurant photographiée par Oria Studio">
+    <span class="etiquette e1" aria-hidden="true">Photo</span>
+    <span class="etiquette e2" aria-hidden="true">Vidéo</span>
+    <span class="etiquette e3" aria-hidden="true">Site web</span>
+  </div>
+  <h1>Adrien</h1>
+  <p class="accroche">Oria Studio, le studio créatif des commerces indépendants</p>
+  <a class="btn" href="/adrien/adrien.vcf">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6s7 2 7 6M19 7v6M16 10h6"/></svg>
+    Ajouter aux contacts
+  </a>
+  <ul>
+    <li><a href="tel:+33644081746"><span class="rond" style="background:var(--tomate);color:#fff"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></span><span>Appeler<small>06 44 08 17 46</small></span></a></li>
+    <li><a href="mailto:contact@oria-studio.fr"><span class="rond" style="background:var(--rose-vif)"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg></span><span>Écrire un mail<small>contact@oria-studio.fr</small></span></a></li>
+    <li><a href="https://www.instagram.com/by.oriastudio/"><span class="rond" style="background:var(--bleu)"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/><path d="M16.500 7.500h.01"/></svg></span><span>Instagram<small>@by.oriastudio</small></span></a></li>
+    <li><a href="/#realisations"><span class="rond" style="background:var(--vert);color:#fff"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span>Voir nos réalisations<small>oria-studio.fr</small></span></a></li>
+  </ul>
+</main>
+</body>
+</html>

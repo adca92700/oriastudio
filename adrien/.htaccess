@@ -1,0 +1,2 @@
+# Fiche contact : le téléphone doit la reconnaître comme un contact, pas comme un texte.
+AddType text/vcard .vcf
